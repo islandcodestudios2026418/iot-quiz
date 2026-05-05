@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>互聯網導論 Midterm Review</title>
+<style>
+:root{--bg:#1a1a2e;--card:#16213e;--accent:#0f3460;--text:#e0e0e0;--reveal:#00d2d3;--border:#2a2a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:1rem}
+h1{text-align:center;color:var(--reveal);margin:1rem 0;font-size:1.5rem}
+.info{text-align:center;color:#888;margin-bottom:1.5rem;font-size:0.9rem}
+h2{color:var(--reveal);margin:1.5rem 0 0.8rem;padding:0.5rem;background:var(--accent);border-radius:8px;font-size:1.1rem}
+.q{background:var(--card);border:1px solid var(--border);border-radius:8px;margin:0.6rem 0;padding:1rem;cursor:pointer;transition:all 0.2s}
+.q:hover{border-color:var(--reveal)}
+.q p{font-weight:600;margin-bottom:0.5rem}
+.q .a{display:none;color:#b8e6b8;border-top:1px solid var(--border);padding-top:0.8rem;margin-top:0.5rem;font-weight:400}
+.q.open .a{display:block}
+.tag{display:inline-block;background:var(--accent);color:var(--reveal);padding:0.1rem 0.5rem;border-radius:4px;font-size:0.75rem;margin-bottom:0.3rem}
+footer{text-align:center;color:#555;margin-top:2rem;font-size:0.8rem}
+</style>
+</head>
+<body>
+<h1>📡 互聯網導論 Midterm Review</h1>
+<div class="info">考試日期：2026/5/28 ｜ 閉書 ｜ 簡答 + 申論 ｜ 點擊題目顯示答案</div>
+
+
+<h2>Lecture 0 — IoT 概論</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">概念</span>
+<p>Q1: 什麼是 IoT？請用一句話定義，並舉出三個不同領域的應用場景。</p>
+<div class="a">IoT (Internet of Things) 是將日常物件透過感測器與網路連接，使其能收集、傳輸、處理數據並做出智慧決策的系統。應用場景：Smart Home（智慧家庭自動控溫）、Smart City（智慧城市交通管理）、Smart Health（遠端病患監測）、Smart Manufacturing（工廠預測性維護）、Smart Grid（智慧電網負載平衡）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">架構</span>
+<p>Q2: IoT 系統的三層架構是什麼？各層的功能為何？</p>
+<div class="a">① Perception Layer（感知層）：透過感測器從真實世界獲取並處理數據。② Network Layer（網路層）：負責數據傳輸。③ Application Layer（應用層）：數據處理與服務提供。這三層從下到上分別對應「感知→傳輸→應用」。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">關聯技術</span>
+<p>Q3: 列出與 IoT 密切相關的技術領域（至少5個），並說明它們如何串聯。</p>
+<div class="a">Sensor Network（感測）→ Wireless Communication（傳輸）→ Cloud Service（儲存運算）→ Big Data（數據分析）→ AI/ML/DL（智慧決策）。此外還有 CPS (Cyber Physical System)、Industry 4.0 等概念將虛實整合。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">案例</span>
+<p>Q4: Amazon Go 無人商店運用了哪些核心技術？</p>
+<div class="a">Computer Vision（電腦視覺辨識商品與顧客）、Deep Learning（深度學習模型判斷購買行為）、Sensor Fusion（多感測器融合提高準確度）。三者結合實現「拿了就走」的購物體驗。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">雲端</span>
+<p>Q5: Cloud Service 的三種部署模式是什麼？各適用什麼情境？</p>
+<div class="a">① Public Cloud（公有雲）：多租戶共享，適合新創或彈性需求。② Private Cloud（私有雲）：單一組織專用，適合高安全性需求（如金融、醫療）。③ Hybrid Cloud（混合雲）：結合兩者，敏感資料放私有雲、一般運算用公有雲。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">程式</span>
+<p>Q6: 課堂 Arduino 範例中，DHT22 + Relay 的控制邏輯是什麼？這展示了 IoT 的什麼概念？</p>
+<div class="a">邏輯：讀取溫度 → 若超過閾值(25°C)則開啟繼電器（風扇ON），否則關閉。每2秒循環一次。這展示了 IoT 的「感知→判斷→執行」閉迴路控制概念，是最基本的智慧自動化應用。</div>
+</div>
+
+
+<h2>Lecture 1 — Raspberry Pi & Arduino / 嵌入式系統</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">核心比較</span>
+<p>Q1: Raspberry Pi 和 Arduino 的本質差異是什麼？各自適合什麼類型的專案？</p>
+<div class="a">Arduino 是 single-board <strong>microcontroller</strong>（微控制器），適合即時控制、感測器介面、低功耗的物理運算任務。Raspberry Pi 是 single-board <strong>computer</strong>（微型電腦），具備多媒體、網路功能，適合需要 OS、影像處理、網路通訊的複雜應用。選擇取決於專案是否需要作業系統與運算能力。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">嵌入式</span>
+<p>Q2: 嵌入式系統 (Embedded System) 的五大關鍵特性是什麼？</p>
+<div class="a">① Dedicated Functionality（專用功能）② Real-time Operation（即時運作）③ Resource Constraints（資源受限）④ Reliability（高可靠性）⑤ Low Power Consumption（低功耗）。硬體包含 MCU/MPU、感測器、致動器、記憶體；軟體包含 OS、驅動程式、中介軟體、應用程式。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">硬體</span>
+<p>Q3: Arduino UNO 上的 ICSP、I2C (SDA/SCL) 各是什麼？主晶片型號為何？</p>
+<div class="a">ICSP = In Circuit Serial Programming（線上串列燒錄）。I2C = Inter-Integrated Circuit，使用 SDA（資料線）和 SCL（時脈線）進行 IC 間通訊。主晶片為 ATmega328P（8-bit MCU），另有 ATmega16U2 負責 USB 與 PC 通訊。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">擴充</span>
+<p>Q4: Arduino 的 Shield 和 Raspberry Pi 的 HAT 分別是什麼？</p>
+<div class="a">兩者都是擴充板。Shield 是 Arduino 的堆疊式擴充板。HAT = Hardware Attached on Top，是 Raspberry Pi 的擴充板規格。兩者都能快速為開發板增加功能（如 WiFi、馬達控制、感測器等）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">OS</span>
+<p>Q5: 什麼是 Embedded OS？舉例說明。</p>
+<div class="a">Embedded OS 是專為非通用電腦的特定裝置設計的作業系統，必須在記憶體和處理能力受限的環境下可靠運行。例：手機用 Android/iOS、Raspberry Pi 用 Raspberry Pi OS（基於 Linux）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">AIoT</span>
+<p>Q6: AIoT 是什麼？它與傳統 IoT 的差異在哪裡？</p>
+<div class="a">AIoT = AI + IoT，將人工智慧整合到物聯網裝置中。傳統 IoT 只做「感知+傳輸」，AIoT 在邊緣或雲端加入 AI 推論能力，使裝置能自主學習、判斷和決策，不需每次都回傳雲端處理。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">演進</span>
+<p>Q7: Raspberry Pi 從 2 代到 5 代，SoC 晶片如何演進？</p>
+<div class="a">RPi 2: BCM2836 → RPi 3B: BCM2837 → RPi 3B+: BCM2837B0 → RPi 4: BCM2711（首次支援 4K 雙螢幕、USB 3.0、Gigabit Ethernet）→ RPi 5: 更強效能。每代提升 CPU 核心數/頻率、記憶體、I/O 速度。</div>
+</div>
+
+
+<h2>Lecture 2-1 — 感測器 Part 1 (RFID, NFC, Barcode, 通訊介面)</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">辨識技術</span>
+<p>Q1: RFID 和 NFC 的關係與差異是什麼？各自的通訊距離、頻率、應用場景？</p>
+<div class="a">NFC 是 RFID 的子集（由 Phillips + Sony 於 2003 年推出）。RFID：距離可達 100m（UHF主動式），頻率多樣（LF/HF/UHF）。NFC：距離 < 10cm，頻率 13.56MHz，速率 424Kbps。NFC 有三種模式：Card Emulation（模擬卡片）、Reader/Writer（讀寫標籤）、P2P（點對點傳輸）。RFID 適合物流追蹤，NFC 適合行動支付、門禁。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">條碼</span>
+<p>Q2: EAN-13 條碼的結構是什麼？檢查碼如何計算？</p>
+<div class="a">EAN-13 結構：國碼(3碼) + 廠商碼(6碼) + 商品碼(3碼) + 檢查碼(1碼)。檢查碼計算：T1 = (偶數位之和) × 3，T2 = 奇數位之和，T3 = T1 + T2，C = 10 - (T3 mod 10)。台灣國碼為 471。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">RFID</span>
+<p>Q3: RFID 的主動式與被動式標籤有何差異？RC522 模組的規格？</p>
+<div class="a">主動式 RFID Tag：自帶電池，可讀寫，通訊距離遠（~100m）。被動式 RFID Tag：無電池，靠 Reader 電磁場供電，距離短（~0.1m）。RC522 模組：MFRC522 晶片、13.56MHz（HF頻段）、3.3V 供電、讀取距離 ~3cm、支援 SPI/UART/I2C 介面、最大傳輸率 10Mbit/s。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">通訊介面</span>
+<p>Q4: SPI、I2C、UART 三種通訊介面的核心差異？各適合什麼場景？</p>
+<div class="a">SPI：全雙工、高速、需要多條線（MOSI/MISO/SCK/SS）、一對多、適合高速短距離（如 SD卡、顯示器）。I2C：半雙工、只需 SDA+SCL 兩條線、可掛多個裝置（用地址區分）、距離 < 30cm、適合低速多裝置（如感測器陣列）。UART：非同步、只需 TX+RX、點對點、無時脈線、適合簡單的兩裝置通訊。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">IMU</span>
+<p>Q5: 什麼是 IMU？它包含哪些感測器？Sensor Fusion 的意義？</p>
+<div class="a">IMU = Inertial Measurement Unit（慣性測量單元），通常包含三軸加速度計 + 三軸陀螺儀（6軸），有些加上磁力計（9軸）。Sensor Fusion 是將多個感測器的數據融合，互相補償缺點（如加速度計有雜訊但無漂移、陀螺儀短期精確但會漂移），得到更準確的姿態估計。應用：SLAM、INS/GPS 導航。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">調變</span>
+<p>Q6: RFID Reader 與 Tag 之間的通訊用到哪些調變技術？</p>
+<div class="a">調變器(Modulator)將基頻信號載到載波上傳送。常見調變方式：AM（振幅調變）、FM（頻率調變）、PM（相位調變）、FSK（頻移鍵控）、QAM（正交振幅調變）。解調器(Demodulator)在接收端還原原始信號。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">ISM</span>
+<p>Q7: 什麼是 ISM Band？為什麼 IoT 常用 2.4GHz？</p>
+<div class="a">ISM = Industrial Scientific Medical Band，是免授權的無線電頻段（發射功率限制約 1W）。2.4GHz 是全球通用的 ISM 頻段，WiFi、Bluetooth、ZigBee 都使用此頻段，因此 IoT 裝置可免費使用且全球互通。缺點是容易互相干擾。</div>
+</div>
+
+
+<h2>Lecture 2-2 — 感測器 Part 2 (溫度、氣體、動作感測、RS標準)</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">溫度</span>
+<p>Q1: Thermistor 和 Thermocouple 的原理差異？PTC 和 NTC 各是什麼？</p>
+<div class="a">Thermistor（熱敏電阻）：電阻隨溫度變化。PTC = Positive Temperature Coefficient（正溫度係數，溫度↑電阻↑）。NTC = Negative Temperature Coefficient（負溫度係數，溫度↑電阻↓）。Thermocouple（熱電偶）：基於 Seebeck Effect（1821），兩種不同金屬接合處因溫差產生電壓。K-type 量測範圍 -200~+1000°C。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">DHT</span>
+<p>Q2: DHT11 和 DHT22 的差異？它們使用什麼通訊介面？</p>
+<div class="a">DHT11：量測範圍 0~50°C、精度 ±2°C。DHT22：量測範圍 -40~80°C、精度 ±0.5°C（更精確、範圍更廣）。兩者都使用單線數位介面（Digital Interface），非 I2C/SPI/UART，而 DHT12 則支援 I2C。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">封裝</span>
+<p>Q3: TO-92、SOIC、DIP 是什麼？為什麼工程師需要了解封裝？</p>
+<div class="a">這些是 IC 封裝類型。TO-92 = Transistor Outline（三腳直插式，如 LM35）。DIP = Dual In-line Package（雙列直插）。SOIC = Small Outline IC Package（表面貼裝，體積更小）。了解封裝決定了 PCB 設計、焊接方式、散熱能力和空間需求。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">RS標準</span>
+<p>Q4: RS-232、RS-422、RS-485 的差異？（雙工模式、連接數、距離）</p>
+<div class="a">RS-232：Full-duplex、1:1 點對點、距離短（~15m）。RS-422：Full-duplex、1:N（一主多從）、距離 4000ft、10Mbps。RS-485：Full/Half-duplex、M:N（多主多從）、距離 4000ft、10Mbps。注意：UART 是通訊協定，RS-232/422/485 是電氣標準（定義電壓位準、接頭、線長）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">介面vs標準</span>
+<p>Q5: Interface 和 Standard 的差異是什麼？</p>
+<div class="a">Interface（介面）：兩系統間的通訊連結，定義硬體連接、資料格式、通訊協定。例：UART、SPI、I2C、USB。Standard（標準）：讓不同廠商的裝置能互通的規則，定義電壓位準、信號格式、最大線長、接頭規格。例：RS-232、RS-422、RS-485、Ethernet。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">氣體</span>
+<p>Q6: MQ 系列氣體感測器的工作原理？MQ-3 和 MQ-9 各偵測什麼？</p>
+<div class="a">MQ 系列是半導體式氣體感測器，氣體接觸感測材料時改變其電阻值，透過 AO（類比輸出）或 DO（數位輸出）讀取。MQ-3：偵測酒精（25~5000 ppm）。MQ-9：偵測一氧化碳/可燃氣體（10~1000 ppm），支援 I2C 介面。MQ-7 偵測 CO，MQ-2 偵測煙霧。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">動作感測</span>
+<p>Q7: 加速度計和陀螺儀的差異？為什麼常一起使用？</p>
+<div class="a">加速度計(Accelerometer/G-sensor)：量測線性加速度（含重力），輸出通常為類比(AO)。陀螺儀(Gyroscope)：量測角速度（旋轉），輸出通常為數位(I2C/SPI)。兩者互補：加速度計長期穩定但有雜訊，陀螺儀短期精確但會漂移(drift)，融合後得到準確姿態。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">霍爾</span>
+<p>Q8: Hall Effect Sensor 的原理是什麼？有哪些類型？</p>
+<div class="a">霍爾效應：電流通過導體時，若有垂直磁場，會因 Lorentz Force（勞倫茲力）使載子偏移，產生橫向電壓差。類型：Linear（線性，輸出與磁場強度成正比）、Unipolar（單極，只感應一個磁極）、Bipolar（雙極，感應兩個磁極切換）。應用：無刷馬達、轉速計、門窗感測。</div>
+</div>
+
+
+<h2>Lecture 2-Gartner — Gartner Hype Cycle / AIoT</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">Hype Cycle</span>
+<p>Q1: Gartner Hype Cycle 的五個階段是什麼？為什麼對技術決策者重要？</p>
+<div class="a">① Innovation Trigger（技術萌芽）② Peak of Inflated Expectations（過高期望峰值）③ Trough of Disillusionment（泡沫化低谷）④ Slope of Enlightenment（穩步爬升恢復期）⑤ Plateau of Productivity（實質生產高原期）。重要性：幫助企業判斷技術成熟度，避免在炒作期過度投資或在低谷期錯失機會。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">AIoT</span>
+<p>Q2: AIoT 在 Gartner Hype Cycle 中的定位？它結合了哪些技術？</p>
+<div class="a">AIoT 結合 AI（人工智慧）+ IoT（物聯網），讓邊緣裝置具備推論能力。在 Hype Cycle 中屬於快速發展的新興技術。核心價值：減少雲端傳輸延遲、保護隱私（資料不離開裝置）、即時決策。應用如人臉辨識門禁、智慧工廠瑕疵檢測。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">處理器</span>
+<p>Q3: CPU、GPU、NPU、TPU 的差異與各自適用場景？</p>
+<div class="a">CPU：通用處理器，擅長序列運算和邏輯控制。GPU：圖形處理器，擅長大量平行浮點運算（訓練 AI 模型）。NPU = Neural Processing Unit：專為神經網路推論設計的加速器，低功耗（用於手機、邊緣裝置）。TPU = Tensor Processing Unit：Google 設計的 AI 專用晶片，針對 TensorFlow 優化（用於雲端大規模訓練）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">趨勢</span>
+<p>Q4: 2024 年 Gartner Emerging Technologies Hype Cycle 中有哪些與 IoT 相關的技術？</p>
+<div class="a">相關技術包括：AIoT、Edge AI、Digital Twin（數位分身）、Generative AI、Autonomous Systems 等。這些技術正從不同階段走向成熟，共同推動 IoT 從「連接」走向「智慧自主」。</div>
+</div>
+
+<h2>Lecture 3-1 — 無線通訊 (WiFi, Bluetooth, ZigBee, Z-Wave)</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">比較</span>
+<p>Q1: WiFi、Bluetooth、ZigBee 在 Range、Data Rate、Power、Topology 的比較？</p>
+<div class="a">Range：WiFi > ZigBee > Bluetooth。Data Rate：WiFi > Bluetooth > ZigBee。Power Consumption：ZigBee(最低) < Bluetooth < WiFi(最高)。Topology：WiFi/BT 為 1-1 或 1-N，ZigBee 為 M-N（Mesh）。應用：WiFi 適合高頻寬（影音串流）、BT 適合穿戴裝置、ZigBee 適合大量低功耗感測節點。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">WiFi 6</span>
+<p>Q2: WiFi 6 (802.11ax) 相比 WiFi 5 的四大改進是什麼？</p>
+<div class="a">① OFDMA（正交分頻多重存取）：允許多用戶同時使用不同子載波。② MU-MIMO：多用戶多輸入多輸出，同時服務多裝置。③ 1024-QAM：更高階調變，提升資料密度。④ Target Wake Time (TWT)：裝置排程喚醒，降低功耗達 67%。整體提升：更高容量、更低延遲、更省電。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">OFDMA</span>
+<p>Q3: OFDMA = OFDM + FDMA，請解釋這個組合的意義。</p>
+<div class="a">OFDM（正交分頻調變）：將頻寬分成多個正交子載波，抗多路徑干擾。FDMA（分頻多重存取）：不同用戶分配不同頻率。OFDMA 結合兩者：將 OFDM 的子載波動態分配給多個用戶，一個傳輸時間內可同時服務多個裝置（而非 WiFi 5 的一次只服務一個）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">網路概念</span>
+<p>Q4: Latency、Bandwidth、Throughput 的差異？用高速公路比喻。</p>
+<div class="a">Bandwidth（頻寬）= 車道數（理論最大容量）。Latency（延遲）= 車輛從 A 點到 B 點的時間。Throughput（吞吐量）= 單位時間內實際通過某點的車輛數。Throughput ≤ Bandwidth，受 Latency、壅塞、協定開銷影響。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">安全</span>
+<p>Q5: WPA2 和 WPA3 的差異？什麼是 KRACK 攻擊？</p>
+<div class="a">WPA2：加密用 AES+CCMP、認證用 PSK（預共享金鑰）、易受 KRACK 和暴力破解攻擊。WPA3：加密升級 AES-192bit+GCMP、認證用 SAE（同步認證等式）、防禦密碼猜測、設定更簡單。KRACK = Key Reinstallation Attack，攻擊者強制重裝加密金鑰來解密封包。WPA3 的 Transition Mode 允許 WPA2/WPA3 裝置共存。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">Matter</span>
+<p>Q6: Project CHIP / Matter 是什麼？解決了什麼問題？</p>
+<div class="a">Matter（原名 Project Connected Home over IP / CHIP）由 Apple、Amazon、Google、Zigbee Alliance 共同推動。解決智慧家庭裝置的互通性問題（不同品牌不相容）。技術基礎：TCP/UDP + Thread/WiFi/BLE，讓所有裝置用統一協定溝通，不再被單一生態系綁定。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">IEEE</span>
+<p>Q7: IEEE 802.11 和 IEEE 802.15 分別定義什麼？PAN/LAN/WAN 的差異？</p>
+<div class="a">IEEE 802.11：Wireless LAN（無線區域網路，即 WiFi）。IEEE 802.15：Personal Area Network / Body Area Network（個人/身體區域網路，含 Bluetooth、ZigBee）。PAN：個人範圍（~10m）。LAN：區域範圍（建築物內）。NAN：鄰域網路（2+ LANs）。WAN：廣域網路（Internet）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">WiFi 7/8</span>
+<p>Q8: WiFi 7 的 Preamble Puncturing 是什麼？WiFi 8 的 DSO、NPCA、DRU 各解決什麼問題？</p>
+<div class="a">Preamble Puncturing（前導碼穿孔）：WiFi 7 中，80MHz 頻寬分成 4 個 20MHz 子通道，若其中 1 個被占用，可「穿孔」跳過它，仍使用剩餘 60MHz，提高頻譜利用率。WiFi 8 新技術：DSO（分散式排程操作）= AP 間協調避免干擾。NPCA（非主通道存取）= 裝置可在非主通道直接傳輸。DRU（分散式資源單元）= 更細粒度的頻譜分配。</div>
+</div>
+
+
+<h2>Lecture 4 — 雲端運算 (Cloud, Edge, Virtualization)</h2>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">服務模式</span>
+<p>Q1: SaaS、PaaS、IaaS 各是什麼？用戶分別管理到哪一層？</p>
+<div class="a">IaaS (Infrastructure as a Service)：提供虛擬機、儲存、網路，用戶管理 OS 以上（如 AWS EC2）。PaaS (Platform as a Service)：提供開發平台，用戶只管應用程式和資料（如 Google App Engine）。SaaS (Software as a Service)：提供完整軟體服務，用戶只使用（如 Gmail、Dropbox、Netflix）。從 IaaS→PaaS→SaaS，用戶控制權遞減、便利性遞增。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">雲端特性</span>
+<p>Q2: NIST 定義的雲端運算基本特徵是什麼？</p>
+<div class="a">NIST (National Institute of Standards and Technology) 定義五大特徵：① On-demand Self-service（隨需自助服務）② Broad Network Access（廣泛網路存取）③ Resource Pooling（資源池化）④ Rapid Elasticity（快速彈性擴展）⑤ Measured Service（可量測的服務）。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">三大廠商</span>
+<p>Q3: AWS、Azure、GCP 各是哪家公司的？何時推出？各自的優勢？</p>
+<div class="a">AWS（Amazon, 2006）：市佔率最高、服務最齊全、生態系最成熟。Azure（Microsoft, 2010）：企業整合強（Office 365、Active Directory）、混合雲方案佳。GCP（Google, 2011）：大數據和 AI/ML 工具強（BigQuery、TensorFlow）、全球網路基礎設施優。三者都有 Region + Availability Zone 架構確保高可用性。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">Edge</span>
+<p>Q4: Edge Computing 是什麼？為什麼需要它？舉出三家廠商的 Edge 方案。</p>
+<div class="a">Edge Computing（邊緣運算）：將運算從雲端移到靠近資料源的邊緣節點。需要原因：降低延遲（即時反應）、減少頻寬消耗、保護隱私（資料不上雲）。廠商方案：Microsoft Intelligent Edge（Azure IoT Edge）、AWS Snowball Edge（離線大量資料處理）、Google Cloud IoT Edge。適用場景：自駕車、工廠即時檢測、AR/VR。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">虛擬化</span>
+<p>Q5: 虛擬化 (Virtualization) 有哪四種類型？各舉一個產品。</p>
+<div class="a">① Server Virtualization（伺服器虛擬化）：VMware ESXi、Microsoft Hyper-V、Citrix XenServer。② Desktop Virtualization（桌面虛擬化）：Citrix XenDesktop。③ Storage Virtualization（儲存虛擬化）：將多個實體儲存抽象為單一邏輯池。④ Network Virtualization（網路虛擬化）：SDN 將網路功能軟體化。虛擬化是雲端運算的基礎技術。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">Big Data</span>
+<p>Q6: Big Data 的 5V 特性是什麼？</p>
+<div class="a">① Volume（量大）：資料規模龐大（TB/PB 級）。② Velocity（速度快）：資料產生和處理速度極快（即時串流）。③ Variety（多樣性）：結構化、非結構化、半結構化資料並存。④ Veracity（真實性）：資料品質和可信度。⑤ Value（價值）：從海量資料中萃取商業價值。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">部署</span>
+<p>Q7: Private Cloud、Public Cloud、Hybrid Cloud 的差異與適用場景？</p>
+<div class="a">Private Cloud（私有雲）：企業自建或專用，安全性高、成本高，適合金融/政府/醫療。Public Cloud（公有雲）：多租戶共享，彈性大、按用量付費，適合新創/變動需求。Hybrid Cloud（混合雲）：結合兩者，敏感資料放私有雲、彈性運算用公有雲，是目前企業主流選擇。</div>
+</div>
+
+<div class="q" onclick="this.classList.toggle('open')">
+<span class="tag">資料類型</span>
+<p>Q8: Structured、Unstructured、Semi-structured Data 的差異與例子？</p>
+<div class="a">Structured Data（結構化）：有固定格式，存在關聯式資料庫（如 SQL 表格、Excel）。Unstructured Data（非結構化）：無固定格式（如影片、圖片、音訊、社群貼文）。Semi-structured Data（半結構化）：有標記但不符合嚴格表格（如 JSON、XML、Email）。IoT 產生大量非結構化資料，需要 Big Data 技術處理。</div>
+</div>
+
+<footer>
+<p>互聯網導論 (IoT Introduction) — Midterm Review | Generated 2026-05-05</p>
+</footer>
+
+<script>
+// Keyboard navigation: press space/enter to toggle focused question
+document.querySelectorAll('.q').forEach(q => q.setAttribute('tabindex', '0'));
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('q')) {
+    e.preventDefault();
+    e.target.classList.toggle('open');
+  }
+});
+</script>
+</body>
+</html>
